@@ -1,0 +1,73 @@
+.content {
+  margin-left: 260px;
+}
+
+.page-header h2 {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.page-header p {
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+.info-banner {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 12px 18px;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.policy-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.custom-input {
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid #dbeafe;
+}
+
+.custom-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.15rem rgba(37,99,235,.15);
+}
+
+.update-btn {
+  background: #2563eb;
+  color: white;
+  padding: 10px 28px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.update-btn:hover {
+  background: #1d4ed8;
+  color: white;
+}
+
+@media(max-width:768px) {
+
+  .content {
+    margin-left: 0;
+  }
+
+  .policy-card {
+    padding: 20px;
+  }
+
+}

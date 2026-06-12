@@ -1,0 +1,186 @@
+<app-sidebar></app-sidebar>
+
+<div class="content p-4">
+
+  <!-- Header -->
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+      <h2 class="fw-bold mb-1">
+        Finance Approvals 💰
+      </h2>
+
+      <p class="text-muted">
+        Review and process finance approval requests.
+      </p>
+
+    </div>
+
+    <div>
+
+      <button class="btn btn-primary">
+        Total Requests: {{ requests.length }}
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Table Card -->
+
+  <div class="table-card">
+
+    <div class="table-responsive">
+
+      <table class="table align-middle">
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+            <th>Destination</th>
+            <th>Budget</th>
+            <th>Receipt</th>
+            <th>Status</th>
+            <th class="text-center">Actions</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of requests">
+
+            <td>
+
+              <span class="fw-bold">
+                #{{ item.id }}
+              </span>
+
+            </td>
+
+            <td>
+
+              <div class="destination-box">
+
+                <span class="destination-icon">
+                  ✈️
+                </span>
+
+                <span>
+                  {{ item.destination }}
+                </span>
+
+              </div>
+
+            </td>
+
+            <td>
+
+              Budget: ₹ {{ item.estimatedBudget }}
+
+              <br>
+
+              <small class="text-primary">
+
+                Expense: ₹ {{ item.amount || 0 }}
+
+              </small>
+
+            </td>
+            <td>
+
+              <a *ngIf="item.receiptPath" [href]="'https://localhost:7123' + item.receiptPath" target="_blank"
+                class="btn btn-sm btn-outline-primary">
+                View
+              </a>
+
+              <span *ngIf="!item.receiptPath">
+
+                No Receipt
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <span class="status-badge pending">
+
+                {{ item.status }}
+
+              </span>
+
+            </td>
+
+            <td class="action-buttons">
+
+              <!-- Finance Approve -->
+
+              <button *ngIf="item.status === 'Pending Finance Approval'" class="btn btn-success btn-sm me-2"
+                (click)="approve(item.id)">
+
+                Approve
+
+              </button>
+
+              <!-- Finance Reject -->
+
+              <button *ngIf="item.status === 'Pending Finance Approval'" class="btn btn-danger btn-sm me-2"
+                (click)="reject(item.id)">
+
+                Reject
+
+              </button>
+
+              <button *ngIf="item.status === 'Expense Submitted'" class="btn process-btn me-2"
+                (click)="startProcessing(item.id)">
+
+                Start Processing
+
+              </button>
+              <button *ngIf="item.status === 'Reimbursement Processing'" class="btn complete-btn"
+                (click)="complete(item.id)">
+
+                Complete
+
+              </button>
+
+              <!-- Reimbursement -->
+
+              <button *ngIf="item.status === 'Expense Submitted'" class="btn btn-primary btn-sm"
+                (click)="markReimbursed(item.id)">
+
+                Mark Reimbursed
+
+              </button>
+
+            </td>
+
+          </tr>
+
+          <!-- Empty State -->
+
+          <tr *ngIf="requests.length === 0">
+
+            <td colspan="5" class="text-center py-5 text-muted">
+
+              No finance approvals pending 💼
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

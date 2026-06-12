@@ -1,0 +1,118 @@
+<div class="login-container">
+
+  <!-- LEFT SIDE -->
+
+  <div class="login-left">
+
+    <div class="overlay">
+
+      <h1>
+        Travel Management System ✈️
+      </h1>
+
+      <p>
+        Streamline travel requests, approvals,
+        expenses, and reimbursements with one
+        centralized platform.
+      </p>
+
+      <div class="feature-list">
+
+        <div class="feature-item">
+
+          ✅ Multi-Level Approvals
+
+        </div>
+
+        <div class="feature-item">
+
+          ✅ Expense Tracking
+
+        </div>
+
+        <div class="feature-item">
+
+          ✅ Finance Workflow
+
+        </div>
+
+        <div class="feature-item">
+
+          ✅ Reports & Analytics
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+
+  <div class="login-right">
+
+    <div class="login-card">
+
+      <h2 class="mb-4 text-center">
+
+        Welcome Back 👋
+
+      </h2>
+
+      <form (ngSubmit)="login()">
+
+        <!-- EMAIL -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+
+            Email Address
+
+          </label>
+
+          <input
+            type="email"
+            class="form-control"
+            [(ngModel)]="loginData.email"
+            name="email"
+            required>
+
+        </div>
+
+        <!-- PASSWORD -->
+
+        <div class="mb-4">
+
+          <label class="form-label">
+
+            Password
+
+          </label>
+
+          <input
+            type="password"
+            class="form-control"
+            [(ngModel)]="loginData.password"
+            name="password"
+            required>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button
+          class="btn btn-primary w-100 login-btn">
+
+          Login
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

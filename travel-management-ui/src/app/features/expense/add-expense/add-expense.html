@@ -1,0 +1,79 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>Add Expense 💰</h2>
+      <p>Submit travel expenses for reimbursement</p>
+    </div>
+  </div>
+
+  <!-- INFO -->
+
+  <div class="info-banner">
+
+    📌 Ensure expense details and request ID are accurate.
+
+  </div>
+
+  <!-- EXPENSE FORM -->
+
+  <div class="expense-card">
+
+    <form [formGroup]="expenseForm" (ngSubmit)="submit()">
+
+      <div class="row">
+
+        <!-- TRAVEL REQUEST ID -->
+        <div class="col-md-6 mb-3">
+          <label>Travel Request ID</label>
+          <input type="number" class="form-control" formControlName="travelRequestId">
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="col-md-6 mb-3">
+          <label>Category</label>
+          <select class="form-control" formControlName="category">
+            <option value="">Select</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Stay">Stay</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- AMOUNT -->
+      <div class="mb-3">
+        <label>Amount</label>
+        <input type="number" class="form-control" formControlName="amount">
+      </div>
+
+      <!-- DESCRIPTION (UI ONLY) -->
+      <div class="mb-3">
+        <label>Description</label>
+        <textarea class="form-control" rows="3"
+          formControlName="description"></textarea>
+      </div>
+
+      <!-- RECEIPT -->
+      <div class="mb-3">
+        <label>Upload Receipt</label>
+        <input type="file" class="form-control"
+          (change)="onFileSelected($event)">
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="d-flex gap-2">
+        <button class="btn btn-success">Add Expense</button>
+        <button type="reset" class="btn btn-outline-secondary">Reset</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

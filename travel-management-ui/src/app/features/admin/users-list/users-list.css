@@ -1,0 +1,137 @@
+.content {
+
+  margin-left: 260px;
+
+  padding: 30px;
+
+  background: #f8fafc;
+
+  min-height: 100vh;
+
+}
+
+/* Header */
+
+.page-header {
+
+  margin-bottom: 20px;
+
+}
+
+.page-header h2 {
+
+  font-size: 32px;
+
+  font-weight: 700;
+
+}
+
+.page-header p {
+
+  color: #64748b;
+
+}
+
+/* Banner */
+
+.info-banner {
+
+  background: #dbeafe;
+
+  color: #1e40af;
+
+  padding: 15px 20px;
+
+  border-radius: 14px;
+
+  margin-bottom: 25px;
+
+  font-weight: 500;
+
+}
+
+/* Table Card */
+
+.table-card {
+
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 24px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+}
+
+thead {
+
+  background: #eff6ff;
+
+}
+
+th {
+
+  padding: 16px;
+
+  font-weight: 700;
+
+}
+
+td {
+
+  padding: 16px;
+
+}
+
+tbody tr:hover {
+
+  background: #f8fafc;
+
+}
+
+/* Role Badge */
+
+.role-badge {
+
+  padding: 8px 14px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}
+
+.employee {
+
+  background: #dbeafe;
+
+  color: #1d4ed8;
+
+}
+
+.manager {
+
+  background: #fef3c7;
+
+  color: #92400e;
+
+}
+
+.finance {
+
+  background: #dcfce7;
+
+  color: #166534;
+
+}
+
+.admin {
+
+  background: #fee2e2;
+
+  color: #991b1b;
+
+}

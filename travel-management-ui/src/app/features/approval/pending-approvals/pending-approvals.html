@@ -1,0 +1,104 @@
+<app-sidebar></app-sidebar>
+
+<div class="content p-4">
+
+  <!-- Header -->
+
+  <div class="page-header">
+
+    <h2>
+      Pending Approvals ✅
+    </h2>
+
+    <p>
+      Review and manage employee travel requests
+    </p>
+
+  </div>
+
+  <!-- Info Banner -->
+
+  <div class="info-banner">
+
+    📌 Approve or reject requests based on policy and budget limits.
+
+  </div>
+
+  <!-- Table Card -->
+
+  <div class="table-card mt-4">
+
+    <table class="custom-table">
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+          <th>Destination</th>
+          <th>Budget</th>
+          <th>Status</th>
+          <th>Actions</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of requests">
+
+          <td>#{{ item.id }}</td>
+
+          <td>{{ item.destination }}</td>
+
+          <td>₹ {{ item.estimatedBudget }}</td>
+
+          <td>
+
+            <span
+              class="status-badge"
+
+              [ngClass]="{
+                'pending': item.status.includes('Pending'),
+                'approved': item.status === 'Approved' || item.status === 'Finance Approved',
+                'rejected': item.status === 'Rejected' || item.status === 'Finance Rejected',
+                'draft': item.status === 'Draft',
+                'violation': item.status === 'Policy Violation'
+              }">
+
+              {{ item.status }}
+
+            </span>
+
+          </td>
+
+          <td>
+
+            <button
+              class="btn approve-btn me-2"
+              (click)="approve(item.id)">
+
+              Approve
+
+            </button>
+
+            <button
+              class="btn reject-btn"
+              (click)="reject(item.id)">
+
+              Reject
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

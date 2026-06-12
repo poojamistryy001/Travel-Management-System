@@ -1,0 +1,505 @@
+<app-sidebar></app-sidebar>
+
+<div class="content p-4">
+
+  <!-- ================================================= -->
+  <!-- EMPLOYEE DASHBOARD -->
+  <!-- ================================================= -->
+
+  <div *ngIf="role === 'Employee'">
+
+    <h2 class="fw-bold">
+      Employee Dashboard 🚀
+    </h2>
+
+    <hr>
+
+    <!-- Dashboard Cards -->
+
+    <div class="row g-4 mt-2">
+
+      <!-- Total Requests -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card total-card">
+
+          <div>
+
+            <h6>Total Requests</h6>
+
+            <h2>{{ dashboard?.totalRequests }}</h2>
+
+          </div>
+
+          <div class="icon">
+            📄
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Approved -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card approved-card">
+
+          <div>
+
+            <h6>Approved</h6>
+
+            <h2>{{ dashboard?.approvedRequests }}</h2>
+
+          </div>
+
+          <div class="icon">
+            ✅
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Pending -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card pending-card">
+
+          <div>
+
+            <h6>Pending</h6>
+
+            <h2>{{ dashboard?.pendingRequests }}</h2>
+
+          </div>
+
+          <div class="icon">
+            ⏳
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Expense -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card expense-card">
+
+          <div>
+
+            <h6>Total Expenses</h6>
+
+            <h2>₹{{ dashboard?.totalExpense }}</h2>
+
+          </div>
+
+          <div class="icon">
+            💰
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="row mt-5 g-4">
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Create Travel Request</h5>
+
+          <p>
+            Start a new travel approval workflow.
+          </p>
+
+          <a routerLink="/requests" class="btn btn-light">
+            Create Request
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Add Expense</h5>
+
+          <p>
+            Upload receipts and travel expenses.
+          </p>
+
+          <a routerLink="/add-expense" class="btn btn-light">
+            Add Expense
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Manage Itinerary</h5>
+
+          <p>
+            Plan travel schedules and hotel stays.
+          </p>
+
+          <a routerLink="/add-itinerary" class="btn btn-light">
+            Add Itinerary
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================================================= -->
+  <!-- MANAGER DASHBOARD -->
+  <!-- ================================================= -->
+
+  <div *ngIf="role === 'Manager'">
+
+    <h2 class="fw-bold">
+      Manager Dashboard 📊
+    </h2>
+
+    <hr>
+
+    <div class="row g-4 mt-2">
+
+      <!-- Pending -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card pending-card">
+
+          <div>
+
+            <h6>Pending Approvals</h6>
+
+            <h2>{{ dashboard?.pendingRequests }}</h2>
+
+          </div>
+
+          <div class="icon">
+            ⏳
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Approved -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card approved-card">
+
+          <div>
+
+            <h6>Approved</h6>
+
+            <h2>{{ dashboard?.approvedRequests }}</h2>
+
+          </div>
+
+          <div class="icon">
+            ✅
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Rejected -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card rejected-card">
+
+          <div>
+
+            <h6>Rejected</h6>
+
+            <h2>{{ dashboard?.rejectedRequests }}</h2>
+
+          </div>
+
+          <div class="icon">
+            ❌
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Team Spend -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card total-card">
+
+          <div>
+
+            <h6>Total Team Spend</h6>
+
+            <h2>₹{{ dashboard?.totalExpense }}</h2>
+
+          </div>
+
+          <div class="icon">
+            📈
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="row mt-5 g-4">
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Review Requests</h5>
+
+          <p>
+            Approve or reject employee requests.
+          </p>
+
+          <a routerLink="/approvals" class="btn btn-light">
+            Open Approvals
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Travel Reports</h5>
+
+          <p>
+            Analyze travel budgets and reports.
+          </p>
+
+          <a routerLink="/travel-cost-report" class="btn btn-light">
+            View Reports
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Employee History</h5>
+
+          <p>
+            Track employee travel records.
+          </p>
+
+          <a routerLink="/employee-history" class="btn btn-light">
+            View History
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================================================= -->
+  <!-- FINANCE DASHBOARD -->
+  <!-- ================================================= -->
+
+  <div *ngIf="role === 'Finance'">
+
+    <h2 class="fw-bold">
+      Finance Dashboard 💰
+    </h2>
+
+    <hr>
+
+    <div class="row g-4 mt-2">
+
+      <!-- Total Expense -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card total-card">
+
+          <div>
+
+            <h6>Total Expenses</h6>
+
+            <h2>₹{{ dashboard?.totalExpense }}</h2>
+
+          </div>
+
+          <div class="icon">
+            💵
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Approved Claims -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card approved-card">
+
+          <div>
+
+            <h6>Approved Claims</h6>
+
+            <h2>{{ dashboard?.approvedClaims }}</h2>
+
+          </div>
+
+          <div class="icon">
+            ✅
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Pending Claims -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card pending-card">
+
+          <div>
+
+            <h6>Pending Claims</h6>
+
+            <h2>{{ dashboard?.pendingClaims }}</h2>
+
+          </div>
+
+          <div class="icon">
+            ⏳
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Policy Violations -->
+
+      <div class="col-md-3">
+
+        <div class="dashboard-card rejected-card">
+
+          <div>
+
+            <h6>Policy Violations</h6>
+
+            <h2>{{ dashboard?.policyViolations }}</h2>
+
+          </div>
+
+          <div class="icon">
+            ⚠️
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="row mt-5 g-4">
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Finance Approvals</h5>
+
+          <p>
+            Approve expense reimbursements.
+          </p>
+
+          <a routerLink="/finance" class="btn btn-light">
+            Open Finance
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Expense Summary</h5>
+
+          <p>
+            Review company-wide expenses.
+          </p>
+
+          <a routerLink="/expense-summary" class="btn btn-light">
+            View Summary
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="quick-card">
+
+          <h5>Travel Reports</h5>
+
+          <p>
+            Analyze expense and travel reports.
+          </p>
+
+          <a routerLink="/travel-cost-report" class="btn btn-light">
+            View Reports
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

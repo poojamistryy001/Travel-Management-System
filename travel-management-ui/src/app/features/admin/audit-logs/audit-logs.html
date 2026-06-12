@@ -1,0 +1,117 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>Audit Logs 📋</h2>
+
+            <p>
+                Track all activities and workflow actions
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+
+    <div class="info-banner">
+
+        📌 All system activities are recorded for monitoring and auditing.
+
+    </div>
+
+    <!-- TABLE CARD -->
+
+    <div class="table-card">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Action</th>
+
+                        <th>Performed By</th>
+
+                        <th>Details</th>
+
+                        <th>Date & Time</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <!-- DATA -->
+
+                    <tr *ngFor="let item of logs">
+
+                        <td>
+
+                            #{{ item.id }}
+
+                        </td>
+
+                        <td>
+
+                            <span class="action-badge">
+
+                                {{ item.action }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {{ item.performedBy }}
+
+                        </td>
+
+                        <td>
+
+                            {{ item.details }}
+
+                        </td>
+
+                        <td>
+
+                            {{ item.createdAt | date:'medium' }}
+
+                        </td>
+
+                    </tr>
+
+                    <!-- EMPTY -->
+
+                    <tr *ngIf="logs.length === 0">
+
+                        <td colspan="5" class="text-center text-muted py-4">
+
+                            No audit logs found
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

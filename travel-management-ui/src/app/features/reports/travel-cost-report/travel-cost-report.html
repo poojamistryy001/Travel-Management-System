@@ -1,0 +1,77 @@
+<app-sidebar></app-sidebar>
+
+<div class="content p-4">
+
+  <div class="page-header">
+
+    <h2>
+      Travel Cost Report 📊
+    </h2>
+
+    <p>
+      Analyze travel budgets and approval status
+    </p>
+
+  </div>
+
+  <div class="info-banner">
+
+    📌 Monitor travel spending and company expenses.
+
+  </div>
+
+  <div class="table-card mt-4">
+
+    <table class="custom-table">
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+          <th>Destination</th>
+          <th>Budget</th>
+          <th>Status</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of reports">
+
+          <td>#{{ item.id }}</td>
+
+          <td>{{ item.destination }}</td>
+
+          <td>₹ {{ item.estimatedBudget }}</td>
+
+          <td>
+
+            <span
+              class="status-badge"
+
+              [ngClass]="{
+                'pending': item.status.includes('Pending'),
+                'approved': item.status === 'Approved' || item.status === 'Finance Approved',
+                'rejected': item.status === 'Rejected' || item.status === 'Finance Rejected',
+                'draft': item.status === 'Draft',
+                'violation': item.status === 'Policy Violation'
+              }">
+
+              {{ item.status }}
+
+            </span>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

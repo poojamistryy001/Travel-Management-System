@@ -1,0 +1,173 @@
+<app-sidebar></app-sidebar>
+
+<div class="content p-4">
+
+  <!-- Header -->
+
+  <div class="mb-4">
+
+    <h2 class="fw-bold">
+      Expense Summary 💰
+    </h2>
+
+    <p class="text-muted">
+      Company-wide expense and reimbursement overview.
+    </p>
+
+  </div>
+
+  <!-- Summary Cards -->
+
+  <div class="row g-4">
+
+    <!-- Total Expense -->
+
+    <div class="col-md-4">
+
+      <div class="summary-card total-card">
+
+        <div>
+
+          <h6>Total Expense</h6>
+
+          <h2>
+            ₹{{ report?.totalExpense }}
+          </h2>
+
+        </div>
+
+        <div class="summary-icon">
+          💵
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Approved -->
+
+    <div class="col-md-4">
+
+      <div class="summary-card approved-card">
+
+        <div>
+
+          <h6>Total Approved</h6>
+
+          <h2>
+            {{ report?.totalApproved }}
+          </h2>
+
+        </div>
+
+        <div class="summary-icon">
+          ✅
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Pending -->
+
+    <div class="col-md-4">
+
+      <div class="summary-card pending-card">
+
+        <div>
+
+          <h6>Total Pending</h6>
+
+          <h2>
+            {{ report?.totalPending }}
+          </h2>
+
+        </div>
+
+        <div class="summary-icon">
+          ⏳
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Extra Insights -->
+
+  <div class="row mt-5 g-4">
+
+    <!-- Finance Insight -->
+
+    <div class="col-md-6">
+
+      <div class="insight-card">
+
+        <h5 class="fw-bold mb-3">
+          Expense Insights 📊
+        </h5>
+
+        <p class="text-muted">
+
+          Monitor company-wide travel expenses,
+          reimbursement approvals, and pending claims
+          efficiently from one dashboard.
+
+        </p>
+
+        <div class="progress mt-4" style="height: 10px;">
+
+          <div
+            class="progress-bar bg-success"
+            style="width: 70%">
+
+          </div>
+
+        </div>
+
+        <small class="text-muted">
+          70% claims approved this month
+        </small>
+
+      </div>
+
+    </div>
+
+    <!-- Finance Actions -->
+
+    <div class="col-md-6">
+
+      <div class="insight-card">
+
+        <h5 class="fw-bold mb-3">
+          Quick Actions ⚡
+        </h5>
+
+        <div class="d-grid gap-3">
+
+          <a
+            routerLink="/finance"
+            class="btn btn-dark">
+
+            Open Finance Approvals
+
+          </a>
+
+          <a
+            routerLink="/travel-cost-report"
+            class="btn btn-outline-dark">
+
+            View Travel Reports
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

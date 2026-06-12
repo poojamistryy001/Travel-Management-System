@@ -1,0 +1,132 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>User Management 👨‍💼</h2>
+
+            <p>
+                Manage employees, managers, finance and admin users
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+
+    <div class="info-banner">
+
+        📌 Admin can manage all system users from here.
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-card">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Role</th>
+
+                        <th>Manager ID</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let item of users">
+
+                        <td>#{{ item.id }}</td>
+
+                        <td>
+
+                            <strong>
+                                {{ item.name }}
+                            </strong>
+
+                        </td>
+
+                        <td>{{ item.email }}</td>
+
+                        <td>
+
+                            <span class="role-badge" [ngClass]="{
+                  'employee': item.role === 'Employee',
+                  'manager': item.role === 'Manager',
+                  'finance': item.role === 'Finance',
+                  'admin': item.role === 'Admin'
+                }">
+
+                                {{ item.role }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {{ item.managerId || '-' }}
+
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-primary btn-sm me-2" [routerLink]="['/edit-user', item.id]">
+
+                                Edit
+
+                            </button>
+
+                            <button class="btn btn-danger btn-sm" (click)="deleteUser(item.id)">
+
+                                Delete
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- EMPTY -->
+
+                    <tr *ngIf="users.length === 0">
+
+                        <td colspan="6" class="text-center text-muted py-4">
+
+                            No users found
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

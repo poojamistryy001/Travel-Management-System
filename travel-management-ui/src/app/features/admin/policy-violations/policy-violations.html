@@ -1,0 +1,85 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>Policy Violations ⚠️</h2>
+
+            <p>
+                Monitor requests violating travel policy
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Destination</th>
+
+                    <th>Budget</th>
+
+                    <th>Violation</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let item of requests">
+
+                    <td>#{{ item.id }}</td>
+
+                    <td>{{ item.destination }}</td>
+
+                    <td>₹ {{ item.estimatedBudget }}</td>
+
+                    <td>
+
+                        <span class="violation-badge">
+
+                            Budget Exceeded
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <button class="btn btn-success btn-sm me-2" (click)="override(item.id)">
+
+                            Override
+
+                        </button>
+
+                        <button class="btn btn-danger btn-sm" (click)="reject(item.id)">
+
+                            Reject
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

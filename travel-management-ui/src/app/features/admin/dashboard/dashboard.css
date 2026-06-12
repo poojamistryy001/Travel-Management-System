@@ -1,0 +1,81 @@
+.content {
+
+  margin-left: 260px;
+
+  background: #f4f7fc;
+
+  min-height: 100vh;
+
+  padding: 20px;
+
+}
+
+.dashboard-card {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 25px;
+
+  border-radius: 18px;
+
+  color: white;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+  transition: 0.3s ease;
+
+}
+
+.dashboard-card:hover {
+
+  transform: translateY(-5px);
+
+}
+
+.total-card {
+
+  background: linear-gradient(135deg, #667eea, #764ba2);
+
+}
+
+.approved-card {
+
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+
+}
+
+.pending-card {
+
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+
+}
+
+.rejected-card {
+
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+
+}
+
+.dashboard-card h6 {
+
+  font-size: 18px;
+
+}
+
+.dashboard-card h2 {
+
+  font-size: 42px;
+
+  font-weight: bold;
+
+}
+
+.icon {
+
+  font-size: 50px;
+
+}

@@ -1,0 +1,141 @@
+<div class="sidebar p-3" [class.closed]="!isSidebarOpen">
+
+  <div class="sidebar-header">
+
+    <button class="toggle-icon" (click)="toggleSidebar()">
+
+      ☰
+
+    </button>
+
+    <h4 class="logo-text">
+      Travel System
+    </h4>
+
+  </div>
+
+
+
+  <ul class="nav flex-column">
+
+    <!-- 👤 EMPLOYEE -->
+
+    <ng-container *ngIf="role === 'Employee'">
+
+      <li class="nav-item mb-2">
+        <a routerLink="/dashboard" class="nav-link text-white"> Dashboard </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/requests" class="nav-link text-white"> Create Request </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/my-requests" class="nav-link text-white"> My Requests </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/add-expense" class="nav-link text-white"> Add Expense </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/expenses" class="nav-link text-white"> Expense List </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/add-itinerary" class="nav-link text-white"> Add Itinerary </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/itinerary-list" class="nav-link text-white"> Itinerary List </a>
+      </li>
+    </ng-container>
+
+    <!-- 👨‍💼 MANAGER -->
+
+    <ng-container *ngIf="role === 'Manager'">
+
+      <li class="nav-item mb-2">
+        <a routerLink="/dashboard" class="nav-link text-white"> Dashboard </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/approvals" class="nav-link text-white"> Pending Approvals </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/travel-cost-report" class="nav-link text-white"> Travel Cost Report </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/employee-history" class="nav-link text-white"> Employee History </a>
+      </li>
+    </ng-container>
+
+    <!-- 💰 FINANCE -->
+
+    <ng-container *ngIf="role === 'Finance'">
+
+      <li class="nav-item mb-2">
+        <a routerLink="/dashboard" class="nav-link text-white"> Dashboard </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/finance" class="nav-link text-white"> Finance Approvals </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/expense-summary" class="nav-link text-white"> Expense Summary </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/travel-cost-report" class="nav-link text-white"> Travel Cost Report </a>
+      </li>
+    </ng-container>
+
+    <!-- 🛡️ ADMIN -->
+
+    <ng-container *ngIf="role === 'Admin'">
+
+      <li class="nav-item mb-2">
+        <a routerLink="/admin-dashboard" class="nav-link text-white">
+          Admin Dashboard
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/users-list" class="nav-link text-white">
+          Users List
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/add-user" class="nav-link text-white">
+          Add User
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/policy-management" class="nav-link text-white">
+
+          Policy Management
+
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/policy-violations" class="nav-link text-white">
+
+          Policy Violations
+
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a routerLink="/audit-logs" class="nav-link text-white">
+          Audit Logs
+        </a>
+      </li>
+
+    </ng-container>
+
+    <li class="nav-item mt-4">
+      <button class="btn btn-danger w-100" (click)="logout()">Logout</button>
+    </li>
+  </ul>
+</div>

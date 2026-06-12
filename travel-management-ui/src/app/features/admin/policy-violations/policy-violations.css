@@ -1,0 +1,41 @@
+.content {
+
+  margin-left: 260px;
+
+  padding: 30px;
+
+}
+
+.page-header {
+
+  margin-bottom: 20px;
+
+}
+
+.table-card {
+
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+
+}
+
+.violation-badge {
+
+  background: #fee2e2;
+
+  color: #991b1b;
+
+  padding: 8px 14px;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}

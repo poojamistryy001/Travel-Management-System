@@ -1,0 +1,127 @@
+.content {
+
+  margin-left: 260px;
+
+  padding: 30px;
+
+  background: #f8fafc;
+
+  min-height: 100vh;
+
+}
+
+/* Header */
+
+.page-header {
+
+  margin-bottom: 20px;
+
+}
+
+.page-header h2 {
+
+  font-size: 32px;
+
+  font-weight: 700;
+
+  margin-bottom: 8px;
+
+}
+
+.page-header p {
+
+  color: #64748b;
+
+}
+
+/* Banner */
+
+.info-banner {
+
+  background: #dbeafe;
+
+  color: #1e40af;
+
+  padding: 15px 20px;
+
+  border-radius: 14px;
+
+  margin-bottom: 25px;
+
+  font-weight: 500;
+
+}
+
+/* Card */
+
+.table-card {
+
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 24px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+}
+
+/* Table */
+
+thead {
+
+  background: #eff6ff;
+
+}
+
+th {
+
+  padding: 16px;
+
+  font-weight: 700;
+
+  border: none;
+
+}
+
+td {
+
+  padding: 16px;
+
+  border-color: #e2e8f0;
+
+}
+
+tbody tr:hover {
+
+  background: #f8fafc;
+
+}
+
+/* Category */
+
+.category-badge {
+
+  background: #dbeafe;
+
+  color: #1e40af;
+
+  padding: 8px 14px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}
+
+/* Receipt */
+
+.receipt-text {
+
+  color: #475569;
+
+  font-size: 14px;
+
+}

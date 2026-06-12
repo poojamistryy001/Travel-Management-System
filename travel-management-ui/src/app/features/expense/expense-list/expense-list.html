@@ -1,0 +1,74 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+  <!-- HEADER -->
+
+  <div class="page-header">
+    <div>
+      <h2>Expense List 💰</h2>
+
+      <p>View all submitted travel expenses and receipts</p>
+    </div>
+  </div>
+
+  <!-- INFO -->
+
+  <div class="info-banner">📌 Keep track of expense submissions and reimbursement records.</div>
+
+  <!-- TABLE CARD -->
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+
+            <th>Travel Request</th>
+
+            <th>Amount</th>
+
+            <th>Category</th>
+
+            <th>Receipt</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of expenses">
+            <td>#{{ item.id }}</td>
+
+            <td>TR-{{ item.travelRequestId }}</td>
+
+            <td>₹ {{ item.amount }}</td>
+
+            <td>
+              <span class="category-badge">
+                {{ item.category }}
+              </span>
+            </td>
+
+            <td>
+              <span class="receipt-text">
+                <a
+                  *ngIf="item.receiptPath"
+                  [href]="'https://localhost:7123' + item.receiptPath"
+                  target="_blank"
+                  class="btn btn-sm btn-outline-primary"
+                >
+                  View Receipt
+                </a>
+              </span>
+            </td>
+          </tr>
+
+          <!-- EMPTY -->
+
+          <tr *ngIf="expenses.length === 0">
+            <td colspan="5" class="text-center text-muted py-4">No expenses found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

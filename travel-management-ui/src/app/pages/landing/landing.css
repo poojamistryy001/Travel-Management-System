@@ -1,0 +1,244 @@
+.landing-container {
+
+    min-height: 100vh;
+
+    background: linear-gradient(135deg,
+            #f8fafc,
+            #e2e8f0,
+            #dbeafe);
+
+    color: #0f172a;
+
+}
+
+/* Hero Section */
+
+.hero-section {
+
+    text-align: center;
+
+    padding-top: 140px;
+
+    padding-left: 20px;
+
+    padding-right: 20px;
+
+}
+
+.hero-section h1 {
+
+    font-size: 55px;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+
+    color: #0f172a;
+
+}
+
+.hero-section p {
+
+    font-size: 20px;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    color: #475569;
+
+}
+
+/* Cards */
+
+.card {
+
+    border: none;
+
+    border-radius: 18px;
+
+    color: black;
+
+    transition: 0.3s ease;
+
+}
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+/* Navbar */
+
+.navbar-custom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 50px;
+
+}
+
+/* Logo */
+
+.logo {
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+}
+
+/* Stats */
+
+.stats-box {
+
+  background: rgba(255,255,255,0.7);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.5);
+
+  padding: 30px;
+
+  border-radius: 18px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+
+}
+
+/* Workflow */
+
+.workflow-card {
+
+    background: white;
+
+    color: black;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    font-weight: 600;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+}
+
+/* Footer */
+
+.footer {
+
+    text-align: center;
+
+    padding: 40px;
+
+    margin-top: 60px;
+
+    color: #3b3c3c;
+
+}
+
+.btn-primary {
+
+  background: #2563eb;
+
+  border: none;
+
+}
+
+.btn-primary:hover {
+
+  background: #1d4ed8;
+
+}
+
+.btn-outline-light {
+
+  background: #2563eb;
+  border: none;
+
+}
+.btn-outline-light:hover {
+
+  background: #1d4ed8;
+
+}
+
+.navbar-custom {
+
+  background: rgba(255,255,255,0.5);
+
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+
+}
+
+/* Journey Section */
+
+.journey-section {
+
+  padding: 60px 0;
+
+}
+
+/* Timeline Layout */
+
+.journey-line {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+
+}
+
+/* Step Card */
+
+.journey-step {
+
+  flex: 1;
+
+  min-width: 200px;
+
+  background: rgba(255,255,255,0.7);
+
+  backdrop-filter: blur(10px);
+
+  border-radius: 20px;
+
+  padding: 25px;
+
+  text-align: center;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+
+  transition: 0.3s ease;
+
+}
+
+/* Hover Effect */
+
+.journey-step:hover {
+
+  transform: translateY(-8px);
+
+}
+
+/* Icon */
+
+.journey-icon {
+
+  font-size: 45px;
+
+  margin-bottom: 20px;
+
+}

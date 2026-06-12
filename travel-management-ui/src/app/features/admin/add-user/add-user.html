@@ -1,0 +1,137 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <!-- HEADER -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h2>Add User ➕</h2>
+
+      <p>
+        Create employee, manager, finance or admin accounts
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- INFO -->
+
+  <div class="info-banner">
+
+    📌 Fill all required details carefully.
+
+  </div>
+
+  <!-- FORM CARD -->
+
+  <div class="form-card">
+
+    <form [formGroup]="userForm" (ngSubmit)="submit()">
+
+      <div class="row">
+
+        <!-- NAME -->
+
+        <div class="col-md-6 mb-3">
+
+          <label>Name</label>
+
+          <input type="text" class="form-control" formControlName="name">
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="col-md-6 mb-3">
+
+          <label>Email</label>
+
+          <input type="email" class="form-control" formControlName="email">
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <!-- PASSWORD -->
+
+        <div class="col-md-6 mb-3">
+
+          <label>Password</label>
+
+          <input type="password" class="form-control" formControlName="password">
+
+        </div>
+
+        <!-- ROLE -->
+
+        <div class="col-md-6 mb-3">
+
+          <label>Role</label>
+
+          <select class="form-control" formControlName="role">
+
+            <option value="">Select Role</option>
+
+            <option value="Employee">Employee</option>
+
+            <option value="Manager">Manager</option>
+
+            <option value="Finance">Finance</option>
+
+            <option value="Admin">Admin</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- MANAGER ID -->
+
+      <div class="mb-3" *ngIf="userForm.get('role')?.value === 'Employee'">
+
+        <label>
+
+          Reporting Manager
+
+        </label>
+
+        <select class="form-control" formControlName="managerId">
+
+          <option value="">
+
+            Select Manager
+
+          </option>
+
+          <option *ngFor="let manager of managers" [value]="manager.id">
+
+            {{ manager.name }}
+
+            (ID: {{ manager.id }})
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- BUTTON -->
+
+      <button class="btn btn-primary">
+
+        Add User
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

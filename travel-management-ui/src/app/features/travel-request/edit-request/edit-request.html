@@ -1,0 +1,137 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>Edit Travel Request ✈️</h2>
+
+            <p>
+
+                Update and resubmit your travel request
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- INFO BANNER -->
+
+    <div class="info-banner">
+
+        📌 Modify travel details carefully before resubmitting.
+
+    </div>
+
+    <!-- FORM CARD -->
+
+    <div class="form-card">
+
+        <form [formGroup]="requestForm" (ngSubmit)="updateRequest()">
+
+            <div class="row">
+
+                <!-- DESTINATION -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Destination
+
+                    </label>
+
+                    <input type="text" class="form-control" formControlName="destination">
+
+                </div>
+
+                <!-- BUDGET -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Estimated Budget
+
+                    </label>
+
+                    <input type="number" class="form-control" formControlName="estimatedBudget">
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <!-- START DATE -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        Start Date
+
+                    </label>
+
+                    <input type="date" class="form-control" formControlName="startDate">
+
+                </div>
+
+                <!-- END DATE -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+
+                        End Date
+
+                    </label>
+
+                    <input type="date" class="form-control" formControlName="endDate">
+
+                </div>
+
+            </div>
+
+            <!-- PURPOSE -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Purpose
+
+                </label>
+
+                <textarea rows="4" class="form-control" formControlName="purpose"></textarea>
+
+            </div>
+
+            <!-- BUTTONS -->
+
+            <div class="d-flex gap-3">
+
+                <button type="submit" class="btn btn-primary">
+
+                    Update Request
+
+                </button>
+
+                <button type="button" class="btn btn-outline-secondary" routerLink="/my-requests">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

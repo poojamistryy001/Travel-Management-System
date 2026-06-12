@@ -1,0 +1,111 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h2>Edit User ✏️</h2>
+
+            <p>
+                Update user information and roles
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+
+    <div class="info-banner">
+
+        📌 Modify user details carefully.
+
+    </div>
+
+    <!-- FORM -->
+
+    <div class="form-card">
+
+        <form [formGroup]="userForm" (ngSubmit)="updateUser()">
+
+            <div class="row">
+
+                <!-- NAME -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Name</label>
+
+                    <input type="text" class="form-control" formControlName="name">
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Email</label>
+
+                    <input type="email" class="form-control" formControlName="email">
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <!-- ROLE -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Role</label>
+
+                    <select class="form-control" formControlName="role">
+
+                        <option value="Employee">
+                            Employee
+                        </option>
+
+                        <option value="Manager">
+                            Manager
+                        </option>
+
+                        <option value="Finance">
+                            Finance
+                        </option>
+
+                        <option value="Admin">
+                            Admin
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- MANAGER ID -->
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Manager ID</label>
+
+                    <input type="number" class="form-control" formControlName="managerId">
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary">
+
+                Update User
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

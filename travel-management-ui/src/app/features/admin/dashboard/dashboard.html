@@ -1,0 +1,91 @@
+<app-sidebar></app-sidebar>
+
+<div class="content p-4">
+
+    <h2 class="fw-bold">
+        Admin Dashboard 🛡️
+    </h2>
+
+    <hr>
+
+    <div class="row g-4 mt-2">
+
+        <!-- USERS -->
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card total-card">
+
+                <div>
+                    <h6>Total Users</h6>
+                    <h2>{{ dashboard?.totalUsers }}</h2>
+                </div>
+
+                <div class="icon">
+                    👥
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EMPLOYEES -->
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card approved-card">
+
+                <div>
+                    <h6>Employees</h6>
+                    <h2>{{ dashboard?.totalEmployees }}</h2>
+                </div>
+
+                <div class="icon">
+                    👨‍💼
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MANAGERS -->
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card pending-card">
+
+                <div>
+                    <h6>Managers</h6>
+                    <h2>{{ dashboard?.totalManagers }}</h2>
+                </div>
+
+                <div class="icon">
+                    📊
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FINANCE -->
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card rejected-card">
+
+                <div>
+                    <h6>Finance Team</h6>
+                    <h2>{{ dashboard?.totalFinance }}</h2>
+                </div>
+
+                <div class="icon">
+                    💰
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,172 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <!-- PAGE HEADER -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h2>Create Travel Request ✈️</h2>
+
+      <p>
+        Submit travel plans for approvals and expense tracking
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- INFO BANNER -->
+
+  <div class="info-banner">
+
+    📌 Ensure all travel details are accurate before submission.
+
+  </div>
+
+  <!-- FORM CARD -->
+
+  <div class="request-card">
+
+    <form (ngSubmit)="submitRequest()">
+
+      <div class="row">
+
+        <!-- DESTINATION -->
+
+        <div class="col-md-6 mb-4">
+
+          <label class="form-label">
+
+            Destination
+
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="requestData.destination"
+            name="destination"
+            placeholder="Enter destination">
+
+        </div>
+
+        <!-- BUDGET -->
+
+        <div class="col-md-6 mb-4">
+
+          <label class="form-label">
+
+            Estimated Budget
+
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="requestData.estimatedBudget"
+            name="estimatedBudget"
+            placeholder="Enter budget">
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <!-- START DATE -->
+
+        <div class="col-md-6 mb-4">
+
+          <label class="form-label">
+
+            Start Date
+
+          </label>
+
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="requestData.startDate"
+            name="startDate">
+
+        </div>
+
+        <!-- END DATE -->
+
+        <div class="col-md-6 mb-4">
+
+          <label class="form-label">
+
+            End Date
+
+          </label>
+
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="requestData.endDate"
+            name="endDate">
+
+        </div>
+
+      </div>
+
+      <!-- PURPOSE -->
+
+      <div class="mb-4">
+
+        <label class="form-label">
+
+          Purpose of Travel
+
+        </label>
+
+        <textarea
+          class="form-control"
+          rows="5"
+          [(ngModel)]="requestData.purpose"
+          name="purpose"
+          placeholder="Explain travel purpose">
+        </textarea>
+
+      </div>
+
+      <!-- POLICY WARNING -->
+
+      <div
+        class="policy-alert"
+        *ngIf="requestData.estimatedBudget > 50000">
+
+        ⚠ Budget exceeds company policy limit
+
+      </div>
+
+      <!-- BUTTONS -->
+
+      <div class="d-flex gap-3 mt-4">
+
+        <button
+          class="btn btn-primary submit-btn">
+
+          Submit Request
+
+        </button>
+
+        <button
+          type="reset"
+          class="btn btn-outline-secondary">
+
+          Reset
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

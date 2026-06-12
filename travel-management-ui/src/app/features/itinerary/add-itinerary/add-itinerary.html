@@ -1,0 +1,164 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <div class="page-header">
+    <div>
+      <h2>Add Travel Itinerary ✈️</h2>
+      <p>Create travel booking and accommodation details</p>
+    </div>
+  </div>
+
+  <div class="info-banner">
+
+    📌 Add booking, hotel and travel schedule information.
+
+  </div>
+
+  <div class="table-card">
+
+    <form (ngSubmit)="submit()">
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Travel Request ID</label>
+          <input type="number" class="form-control" [(ngModel)]="itinerary.travelRequestId" name="travelRequestId">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Travel Mode</label>
+
+          <select class="form-select" [(ngModel)]="itinerary.travelMode" name="travelMode">
+
+            <option value="">Select Mode</option>
+            <option value="Flight">Flight</option>
+            <option value="Train">Train</option>
+            <option value="Bus">Bus</option>
+            <option value="Car">Car</option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">From Location</label>
+          <input type="text" class="form-control" [(ngModel)]="itinerary.fromLocation" name="fromLocation">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">To Location</label>
+          <input type="text" class="form-control" [(ngModel)]="itinerary.toLocation" name="toLocation">
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Carrier Name</label>
+          <input type="text" class="form-control" [(ngModel)]="itinerary.carrierName" name="carrierName">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Reference Number</label>
+          <input type="text" class="form-control" [(ngModel)]="itinerary.referenceNumber" name="referenceNumber">
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Departure Date Time</label>
+          <input type="datetime-local" class="form-control" [(ngModel)]="itinerary.departureDateTime"
+            name="departureDateTime">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Arrival Date Time</label>
+          <input type="datetime-local" class="form-control" [(ngModel)]="itinerary.arrivalDateTime"
+            name="arrivalDateTime">
+        </div>
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">Hotel Name</label>
+
+        <input type="text" class="form-control" [(ngModel)]="itinerary.hotelName" name="hotelName">
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <label class="form-label">Stay From</label>
+
+          <input type="date" class="form-control" [(ngModel)]="itinerary.stayFrom" name="stayFrom">
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <label class="form-label">Stay To</label>
+
+          <input type="date" class="form-control" [(ngModel)]="itinerary.stayTo" name="stayTo">
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <label class="form-label">Travel Cost</label>
+
+          <input type="number" class="form-control" [(ngModel)]="itinerary.travelCost" name="travelCost">
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <label class="form-label">Hotel Cost</label>
+
+          <input type="number" class="form-control" [(ngModel)]="itinerary.hotelCost" name="hotelCost">
+
+        </div>
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">Emergency Contact</label>
+
+        <input type="text" class="form-control" [(ngModel)]="itinerary.emergencyContact" name="emergencyContact">
+
+      </div>
+
+      <div class="mb-4">
+
+        <label class="form-label">Notes</label>
+
+        <textarea rows="4" class="form-control" [(ngModel)]="itinerary.notes" name="notes">
+        </textarea>
+
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+
+        Save Itinerary
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,576 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <!-- HEADER -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h2>My Travel Requests ✈️</h2>
+
+      <p>
+        Track submitted requests and approval progress
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- INFO -->
+
+  <div class="info-banner">
+
+    📌 Click on Request ID to view approval timeline.
+
+  </div>
+
+  <!-- TABLE CARD -->
+
+  <div class="table-card">
+
+    <div class="table-responsive">
+
+      <table class="table align-middle">
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+            <th>Destination</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Budget</th>
+            <th>Estimated</th>
+            <th>Actual</th>
+            <th>Difference</th>
+            <th>Status</th>
+            <th>Actions</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <!-- REQUEST ROW -->
+
+          <ng-container *ngFor="let item of requests">
+
+            <tr>
+
+              <!-- ID -->
+
+              <td>
+
+                <span class="request-id" (click)="toggleTimeline(item.id)">
+
+                  #{{ item.id }}
+
+                </span>
+
+              </td>
+
+              <!-- DESTINATION -->
+
+              <td>
+
+                <strong>
+
+                  {{ item.destination }}
+
+                </strong>
+
+              </td>
+
+              <!-- DATES -->
+
+              <td>
+
+                {{ item.startDate | date }}
+
+              </td>
+
+              <td>
+
+                {{ item.endDate | date }}
+
+              </td>
+
+              <!-- BUDGET -->
+
+              <td>
+
+                ₹ {{ item.estimatedBudget }}
+
+              </td>
+
+              <!-- ESTIMATED -->
+              <td>₹ {{ item.estimatedBudget }}</td>
+
+              <!-- ACTUAL -->
+              <td>
+                ₹ {{ item.actualExpense || 0 }}
+              </td>
+
+              <!-- DIFFERENCE -->
+              <td>
+                ₹ {{ item.expenseDifference || 0 }}
+              </td>
+
+              <!-- STATUS -->
+
+              <td>
+
+                <span class="status-badge" [ngClass]="{
+                    'draft': item.status.includes('Draft'),
+                    'pending': item.status.includes('Pending'),
+                    'approved': item.status.includes('Approved'),
+                    'rejected': item.status.includes('Rejected'),
+                    'violation': item.status.includes('Policy Violation')
+                  }">
+
+                  {{ item.status }}
+
+                </span>
+
+              </td>
+
+              <!-- ACTION -->
+
+              <td>
+
+                <!-- SUBMIT -->
+
+                <button *ngIf="item.status === 'Draft'||item.status === 'Override Approved' "
+                  class="btn btn-primary btn-sm submit-btn" (click)="submit(item.id)">
+
+                  Submit
+
+                </button>
+
+                <!-- EDIT -->
+
+                <button *ngIf="item.status === 'Override Approved'" class="btn btn-warning btn-sm me-2"
+                  [routerLink]="['/edit-request', item.id]">
+
+                  Edit
+
+                </button>
+
+                <! -- Complete Travel Button -->
+
+                  <button *ngIf="item.status === 'Itinerary Created' || item.status === 'Travel In Progress'"
+                    class="btn btn-success btn-sm" (click)="completeTravel(item.id)">
+
+                    Complete Travel
+
+                  </button>
+
+                  <!-- DETAILS -->
+
+                  <button class="btn btn-info btn-sm ms-2" (click)="openDetails(item)">
+
+                    Details
+
+                  </button>
+
+                  <!-- POLICY WARNING -->
+
+                  <div *ngIf="item.status === 'Policy Violation'" class="policy-warning">
+
+                    ⚠️ Waiting for admin override
+
+                  </div>
+
+              </td>
+
+            </tr>
+
+            <!-- TIMELINE ROW -->
+
+            <tr *ngIf="selectedRequestId === item.id">
+
+              <td colspan="10">
+
+                <div class="timeline-card">
+
+                  <div class="timeline-header">
+
+                    <h5>
+
+                      Request #{{ item.id }} Timeline
+
+                    </h5>
+
+                  </div>
+
+                  <div class="timeline">
+
+                    <!-- Draft -->
+
+                    <div class="timeline-item completed">
+
+                      <div class="circle">✓</div>
+
+                      <div class="content-box">
+
+                        <h6>Draft Created</h6>
+
+                        <p>Travel request created successfully</p>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Manager Approval -->
+
+                    <div class="timeline-item"
+                      [ngClass]="{'completed': getStepClass(item.status,'Pending Manager Approval')}">
+
+                      <div class="circle">✓</div>
+
+                      <div class="content-box">
+
+                        <h6>Manager Approval</h6>
+
+                        <p>Manager reviewed and approved request</p>
+
+                        <small *ngIf="item.managerComment">
+                          Comment: {{ item.managerComment }}
+                        </small>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Finance Approval -->
+
+                    <div class="timeline-item"
+                      [ngClass]="{'completed': getStepClass(item.status,'Pending Finance Approval')}">
+
+                      <div class="circle">✓</div>
+
+                      <div class="content-box">
+
+                        <h6>Finance Approval</h6>
+
+                        <p>Finance verified travel budget</p>
+
+                        <small *ngIf="item.financeComment">
+                          Comment: {{ item.financeComment }}
+                        </small>
+
+                      </div>
+
+                    </div>
+
+                    
+
+                    <!-- Itinerary Created -->
+
+                    <div class="timeline-item" [ngClass]="{'completed': getStepClass(item.status,'Itinerary Created')}">
+
+                      <div class="circle">✈️</div>
+
+                      <div class="content-box">
+
+                        <h6>Itinerary Created</h6>
+
+                        <p>Flight, hotel and travel schedule created</p>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Travel Started -->
+
+                    <div class="timeline-item"
+                      [ngClass]="{'completed': getStepClass(item.status,'Travel In Progress')}">
+
+                      <div class="circle">🛫</div>
+
+                      <div class="content-box">
+
+                        <h6>Travel Started</h6>
+
+                        <p>Employee started the trip</p>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Travel Completed -->
+
+                    <div class="timeline-item" [ngClass]="{'completed': getStepClass(item.status,'Travel Completed')}">
+
+                      <div class="circle">🏁</div>
+
+                      <div class="content-box">
+
+                        <h6>Travel Completed</h6>
+
+                        <p>Trip completed successfully</p>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Expense Submitted -->
+
+                    <div class="timeline-item" [ngClass]="{'completed': getStepClass(item.status,'Expense Submitted')}">
+
+                      <div class="circle">💰</div>
+
+                      <div class="content-box">
+
+                        <h6>Expense Submitted</h6>
+
+                        <p>Actual travel expenses uploaded</p>
+
+                        <p *ngIf="item.actualExpense">
+
+                          Estimated:
+                          ₹{{ item.estimatedBudget }}
+
+                          <br>
+
+                          Actual:
+                          ₹{{ item.actualExpense }}
+
+                          <br>
+
+                          Difference:
+                          ₹{{ item.expenseDifference }}
+
+                        </p>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Reimbursement Processing -->
+
+                    <div class="timeline-item"
+                      [ngClass]="{'completed': getStepClass(item.status,'Reimbursement Processing')}">
+
+                      <div class="circle">🏦</div>
+
+                      <div class="content-box">
+
+                        <h6>Reimbursement Processing</h6>
+
+                        <p>Finance is processing reimbursement</p>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Reimbursement Completed -->
+
+                    <div class="timeline-item"
+                      [ngClass]="{'completed': getStepClass(item.status,'Reimbursement Completed')}">
+
+                      <div class="circle">✅</div>
+
+                      <div class="content-box">
+
+                        <h6>Reimbursement Completed</h6>
+
+                        <p>Reimbursement paid successfully</p>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Rejected -->
+
+                    <div *ngIf="item.status.includes('Rejected')" class="timeline-item rejected-step completed">
+
+                      <div class="circle">✕</div>
+
+                      <div class="content-box">
+
+                        <h6>Request Rejected</h6>
+
+                        <p>Travel request rejected</p>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </ng-container>
+
+          <!-- EMPTY -->
+
+          <tr *ngIf="requests.length === 0">
+
+            <td colspan="7" class="text-center text-muted py-4">
+
+              No travel requests found
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- REQUEST DETAILS MODAL -->
+<!-- ================================================= -->
+
+<div class="modal fade" id="detailsModal" tabindex="-1">
+
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+    <div class="modal-content">
+
+      <!-- HEADER -->
+
+      <div class="modal-header">
+
+        <h5 class="modal-title">
+
+          Travel Request Details
+
+        </h5>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal">
+
+        </button>
+
+      </div>
+
+      <!-- BODY -->
+
+      <div class="modal-body" *ngIf="selectedRequest">
+
+        <!-- REQUEST INFO -->
+
+        <div class="detail-section">
+
+          <h6>Request Information</h6>
+
+          <hr>
+
+          <p><strong>ID:</strong> #{{selectedRequest.id}}</p>
+
+          <p><strong>Destination:</strong>
+            {{selectedRequest.destination}}
+          </p>
+
+          <p><strong>Purpose:</strong>
+            {{selectedRequest.purpose}}
+          </p>
+
+          <p><strong>Start Date:</strong>
+            {{selectedRequest.startDate | date}}
+          </p>
+
+          <p><strong>End Date:</strong>
+            {{selectedRequest.endDate | date}}
+          </p>
+
+          <p><strong>Status:</strong>
+            {{selectedRequest.status}}
+          </p>
+
+        </div>
+
+        <!-- BUDGET INFO -->
+
+        <div class="detail-section mt-4">
+
+          <h6>Budget Information</h6>
+
+          <hr>
+
+          <p>
+
+            <strong>Estimated Budget:</strong>
+
+            ₹ {{selectedRequest.estimatedBudget}}
+
+          </p>
+
+          <p>
+
+            <strong>Actual Expense:</strong>
+
+            ₹ {{selectedRequest.actualExpense || 0}}
+
+          </p>
+
+          <p>
+
+            <strong>Difference:</strong>
+
+            ₹ {{selectedRequest.expenseDifference || 0}}
+
+          </p>
+
+        </div>
+
+        <!-- APPROVAL INFO -->
+
+        <div class="detail-section mt-4">
+
+          <h6>Approval Information</h6>
+
+          <hr>
+
+          <p>
+
+            <strong>Manager Comment:</strong>
+
+            {{selectedRequest.managerComment || 'N/A'}}
+
+          </p>
+
+          <p>
+
+            <strong>Finance Comment:</strong>
+
+            {{selectedRequest.financeComment || 'N/A'}}
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer">
+
+        <button class="btn btn-secondary" data-bs-dismiss="modal">
+
+          Close
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,149 @@
+/* Sidebar */
+
+.sidebar {
+
+  width: 260px;
+
+  height: 100vh;
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  background: #1e293b;
+
+  transition: all 0.3s ease;
+
+  overflow-y: auto;
+
+  z-index: 1000;
+
+}
+
+/* Closed Sidebar */
+
+.sidebar.closed {
+
+  width: 80px;
+
+}
+
+/* Floating Toggle */
+
+.floating-toggle {
+
+  position: fixed;
+
+  top: 20px;
+
+  left: 20px;
+
+  z-index: 2000;
+
+  width: 45px;
+
+  height: 45px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: white;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+}
+
+/* Nav Links */
+
+.nav-link {
+
+  border-radius: 10px;
+
+  transition: 0.2s ease;
+
+}
+
+.nav-link:hover {
+
+  background: rgba(255,255,255,0.15);
+
+}
+
+.sidebar.closed ~ .content {
+
+  margin-left: 80px;
+
+}
+
+/* Sidebar Header */
+
+.sidebar-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 30px;
+
+}
+
+/* Logo */
+
+.logo-text {
+
+  color: white;
+
+  font-size: 20px;
+
+  font-weight: bold;
+
+  margin: 0;
+
+}
+
+/* Toggle Button */
+
+.toggle-icon {
+
+  width: 42px;
+
+  height: 42px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: white;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+
+}
+
+.sidebar.closed .logo-text,
+
+.sidebar.closed .nav-link,
+
+.sidebar.closed .btn-danger {
+
+  display: none;
+
+}
+
+.sidebar.closed .sidebar-header {
+
+  justify-content: center;
+
+}
